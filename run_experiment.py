@@ -1,5 +1,3 @@
-# AI-generated plot/result generation
-
 import os
 import numpy as np
 import pandas as pd
@@ -277,7 +275,7 @@ def main():
     sarsa_median_rewards = np.median(sarsa_rewards, axis=0)
     qlearn_median_rewards = np.median(qlearn_rewards, axis=0)
 
-    # Generate and save the 6 required plots
+    # Generate and save plots
     # 1. Greedy path from SARSA mean Q-table
     plot_greedy_path(
         sarsa_mean_q,
@@ -299,7 +297,7 @@ def main():
         stat_label="Mean",
         filename="3_reward_comparison_mean.png",
         output_dir=output_dir,
-        smooth_window=None,  # Set e.g. smooth_window=10 if smoothing is desired
+        smooth_window=None,
     )
     # 4. Greedy path from SARSA median Q-table
     plot_greedy_path(

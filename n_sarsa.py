@@ -74,7 +74,7 @@ def train_n_sarsa(env: CliffEnv, n=1, num_episodes=500, alpha=0.5, gamma=1.0, ep
 
 
 def main():
-    from task3_plots import run_config, make_figures
+    from n_sarsa_sarsa_lamda_plots import run_config, make_figures
     ns = [1, 2, 3]
     results = [run_config(train_n_sarsa, 3000 + 1000 * i, n=n) for i, n in enumerate(ns)]
     make_figures(results, [f"n-step SARSA, n={n}" for n in ns], "n-step SARSA", "nsarsa")
