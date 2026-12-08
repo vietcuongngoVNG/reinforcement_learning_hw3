@@ -63,3 +63,15 @@ def train_sarsa_lambda(env: CliffEnv, lam=0.9, num_episodes=500, alpha=0.5, gamm
         episode_rewards.append(float(total_reward))
 
     return w.reshape(NUM_ROWS, NUM_COLS, NUM_ACTIONS).copy(), episode_rewards
+
+
+def main():
+    from task3_plots import run_config, make_figures
+    lams = [0.0, 0.5, 0.9]
+    results = [run_config(train_sarsa_lambda, 7000 + 1000 * i, lam=l) for i, l in enumerate(lams)]
+    make_figures(results, [f"True online SARSA(lambda), lambda={l}" for l in lams],
+                 "True online SARSA(lambda)", "sarsa_lambda")
+
+
+if __name__ == "__main__":
+    main()
